@@ -1,9 +1,6 @@
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-
-function pageHref(page: number): string {
-  return page <= 1 ? '/changelog' : `/changelog?page=${page}`
-}
+import { changelogPageHref } from '@/lib/changelog-page-href'
 
 export function ChangelogPager({
   currentPage,
@@ -24,7 +21,7 @@ export function ChangelogPager({
     >
       {hasNewer ? (
         <Link
-          href={pageHref(currentPage - 1)}
+          href={changelogPageHref(currentPage - 1)}
           className="group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           <ChevronLeft className="size-4" aria-hidden />
@@ -35,7 +32,7 @@ export function ChangelogPager({
       )}
       {hasOlder ? (
         <Link
-          href={pageHref(currentPage + 1)}
+          href={changelogPageHref(currentPage + 1)}
           className="group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           Older posts

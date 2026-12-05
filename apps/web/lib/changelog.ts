@@ -84,7 +84,7 @@ export function getAllChangelogEntries(): ChangelogEntry[] {
   return entries.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.slug.localeCompare(a.slug)))
 }
 
-/** Slice all entries into a single page for `/changelog?page=N`. */
+/** Slice all entries into a single page of the changelog. */
 export function getChangelogPage(page: number, perPage = 5): ChangelogPageResult {
   const all = getAllChangelogEntries()
   const totalPages = Math.max(1, Math.ceil(all.length / perPage))

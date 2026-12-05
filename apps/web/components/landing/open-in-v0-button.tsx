@@ -1,43 +1,31 @@
-import { headers } from 'next/headers'
+'use client'
+
+import { useSyncExternalStore } from 'react'
 
 type OpenInV0ButtonProps = {
   designId: string
 }
 
-function requestOrigin(headerList: Headers) {
-  const hostHeader =
-    headerList.get('x-forwarded-host') ?? headerList.get('host')
-  const host = hostHeader?.split(',')[0]?.trim()
-  if (!host) return null
-
-  const forwardedProto = headerList
-    .get('x-forwarded-proto')
-    ?.split(',')[0]
-    ?.trim()
-  const proto =
-    forwardedProto ??
-    (host.startsWith('localhost') || host.startsWith('127.0.0.1')
-      ? 'http'
-      : 'https')
-  return `${proto}://${host}`
-}
+const subscribe = () => () => {}
+const getOrigin = () => window.location.origin
+const getServerOrigin = () => null
 
 /**
  * Opens this design's registry item in v0.
  * The confirmation cookie is set on v0.app. Linking via v0.dev drops it on
  * the hop to v0.app and v0 shows "Cookies required".
  */
-export async function OpenInV0Button({ designId }: OpenInV0ButtonProps) {
-  const origin = requestOrigin(await headers())
-  if (!origin) return null
-
-  const registryUrl = `${origin}/r/${designId}.json`
-  const href = `https://v0.app/chat/api/open?url=${encodeURIComponent(registryUrl)}`
+export function OpenInV0Button({ designId }: OpenInV0ButtonProps) {
+  const origin = useSyncExternalStore(subscribe, getOrigin, getServerOrigin)
+  const href = origin
+    ? `https://v0.app/chat/api/open?url=${encodeURIComponent(`${origin}/r/${designId}.json`)}`
+    : undefined
 
   return (
     <a
       href={href}
       target="_blank"
+      rel="noopener noreferrer"
       aria-label="Open in v0"
       className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-sm text-foreground/80 transition-colors hover:border-border hover:bg-muted hover:text-foreground"
     >

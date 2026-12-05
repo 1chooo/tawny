@@ -17,8 +17,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   };
 }
 
-export default async function LocationPage() {
-  const t = await getTranslations("location");
+export default async function LocationPage({ params }: Props) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "location" });
 
   const labels = Object.fromEntries(
     LOCATION_POINTS.map((point) => [point.id, t(`cities.${point.id}`)]),

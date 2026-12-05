@@ -1,137 +1,32 @@
-import Link from 'next/link'
 import { Suspense } from 'react'
+import {
+  DesignDirectory,
+  DesignResults,
+} from '@/components/designs/design-directory'
 import { DesignPins } from '@/components/designs/design-pins'
 import { DesignPostRow } from '@/components/designs/design-post-row'
-import { DesignsSearch } from '@/components/designs/designs-search'
-import { BlurFade } from '@tawny/ui/components/blur-fade'
 import { NoiseTexture } from '@tawny/ui/components/noise-texture'
-import { designs, designCategories, pinnedDesigns } from '@/lib/data'
-import { cn } from '@tawny/ui/lib/utils'
+import { designs, pinnedDesigns } from '@/lib/data'
 
-type SearchParams = Promise<{
-  category?: string
-  q?: string
-}>
-
-function designsQueryString(parts: { category?: string; q?: string }) {
-  const p = new URLSearchParams()
-  if (parts.category && parts.category !== 'All') {
-    p.set('category', parts.category)
-  }
-  if (parts.q?.trim()) p.set('q', parts.q.trim())
-  const s = p.toString()
-  return s ? `?${s}` : ''
-}
-
-export default async function DesignsPage(props: {
-  searchParams: SearchParams
-}) {
-  const sp = await props.searchParams
-  const categoryParam =
-    typeof sp.category === 'string' ? sp.category : undefined
-  const qParam = typeof sp.q === 'string' ? sp.q : undefined
-
-  const activeCategory =
-    categoryParam &&
-    designCategories.includes(
-      categoryParam as (typeof designCategories)[number],
-    )
-      ? categoryParam
-      : 'All'
-
-  const qLower = qParam?.trim().toLowerCase() ?? ''
-
-  const filtered = designs.filter((design) => {
-    if (activeCategory !== 'All' && design.category !== activeCategory) {
-      return false
-    }
-    if (!qLower) return true
-    const haystack =
-      `${design.title} ${design.description} ${design.category} ${design.tags.join(' ')}`.toLowerCase()
-    return haystack.includes(qLower)
-  })
-
-  const currentQ = qParam?.trim() ?? ''
-  const pinned = pinnedDesigns()
+export default function DesignsPage() {
+  const rows = designs.map((design) => ({
+    id: design.id,
+    category: design.category,
+    searchText:
+      `${design.title} ${design.description} ${design.category} ${design.tags.join(' ')}`.toLowerCase(),
+    content: <DesignPostRow design={design} />,
+  }))
 
   return (
     <div className="relative min-h-screen pt-28 pb-24">
       <NoiseTexture opacity={0.025} />
 
       <div className="relative z-10 mx-auto w-full max-w-340 px-6">
-        <DesignPins designs={pinned} />
+        <DesignPins designs={pinnedDesigns()} />
 
-        <BlurFade delay={0.1}>
-          <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div
-              className="flex flex-wrap gap-2"
-              role="group"
-              aria-label="Filter by category"
-            >
-              {designCategories.map((cat) => {
-                const href = `/designs${designsQueryString({
-                  category: cat === 'All' ? undefined : cat,
-                  q: currentQ || undefined,
-                })}`
-                const isActive = activeCategory === cat
-                return (
-                  <Link
-                    key={cat}
-                    href={href}
-                    scroll={false}
-                    className={cn(
-                      'rounded-full px-3.5 py-1.5 text-sm font-medium transition-all',
-                      isActive
-                        ? 'bg-foreground text-background'
-                        : 'border border-white/8 bg-white/3 text-muted-foreground hover:border-white/15 hover:text-foreground',
-                    )}
-                  >
-                    {cat}
-                  </Link>
-                )
-              })}
-            </div>
-
-            <Suspense
-              fallback={
-                <div className="h-9 w-full max-w-xs rounded-full border border-white/8 bg-white/3 sm:w-xs" />
-              }
-            >
-              <DesignsSearch initialQuery={currentQ} />
-            </Suspense>
-          </div>
-        </BlurFade>
-
-        {filtered.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            No designs match
-            {currentQ ? (
-              <>
-                {' '}
-                “<span className="text-foreground">{currentQ}</span>”
-              </>
-            ) : null}
-            {activeCategory !== 'All' ? (
-              <>
-                {' '}
-                in <span className="text-foreground">{activeCategory}</span>
-              </>
-            ) : null}
-            .{' '}
-            <Link
-              href="/designs"
-              className="underline underline-offset-4 hover:text-foreground"
-            >
-              Clear filters
-            </Link>
-          </p>
-        ) : (
-          <ul className="list-none">
-            {filtered.map((design) => (
-              <DesignPostRow key={design.id} design={design} />
-            ))}
-          </ul>
-        )}
+        <Suspense fallback={<DesignResults rows={rows} />}>
+          <DesignDirectory rows={rows} />
+        </Suspense>
       </div>
     </div>
   )

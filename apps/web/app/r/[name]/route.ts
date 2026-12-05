@@ -1,12 +1,16 @@
 import { NextResponse } from 'next/server'
-import { getDesign } from '@/lib/data'
+import { designs, getDesign } from '@/lib/data'
 import { buildRegistryItem } from '@/lib/registry-item'
 
 export const runtime = 'nodejs'
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-static'
 
 type RouteContext = {
   params: Promise<{ name: string }>
+}
+
+export function generateStaticParams() {
+  return designs.flatMap(({ id }) => [{ name: `${id}.json` }, { name: id }])
 }
 
 /**
@@ -21,10 +25,5 @@ export async function GET(_request: Request, context: RouteContext) {
     return NextResponse.json({ error: 'Not found' }, { status: 404 })
   }
 
-  try {
-    const item = await buildRegistryItem(design)
-    return NextResponse.json(item)
-  } catch {
-    return NextResponse.json({ error: 'Not found' }, { status: 404 })
-  }
+  return NextResponse.json(await buildRegistryItem(design))
 }
