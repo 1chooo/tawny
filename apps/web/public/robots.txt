@@ -1,0 +1,15 @@
+User-agent: *
+
+# Duplicate full-screen previews
+Disallow: /view/
+
+# Development API and Desk records stored in the browser
+Disallow: /api/dev/
+Disallow: /designs/desk/projects/
+Disallow: /designs/desk/tasks/
+Disallow: /designs/desk/team/
+
+# Filter variants and legacy changelog pagination
+Disallow: /designs?
+Disallow: /designs/art/*/notes?
+Disallow: /changelog?
