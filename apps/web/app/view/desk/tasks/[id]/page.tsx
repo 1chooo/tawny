@@ -1,1 +1,4 @@
-export { default } from '@/app/designs/desk/(workspace)/tasks/[id]/page'
+export {
+  default,
+  generateStaticParams,
+} from '@/app/designs/desk/(workspace)/tasks/[id]/page'
