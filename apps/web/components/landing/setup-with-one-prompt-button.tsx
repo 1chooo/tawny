@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Check, Sparkles } from 'lucide-react'
 import { cn } from '@tawny/ui/lib/utils'
 import { buildSetupPrompt } from '@/lib/setup-prompt'
+import { basePath } from '@/lib/base-path'
 
 type SetupWithOnePromptButtonProps = {
   designId: string
@@ -22,7 +23,7 @@ export function SetupWithOnePromptButton({
   const [copied, setCopied] = useState(false)
 
   async function handleCopy() {
-    const origin = window.location.origin
+    const origin = `${window.location.origin}${basePath}`
     const prompt = buildSetupPrompt({ id: designId, title }, origin)
     try {
       await navigator.clipboard.writeText(prompt)

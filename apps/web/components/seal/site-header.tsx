@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { site } from '@/lib/seal/content'
 import { SealLink } from '@/components/seal/seal-link'
+import { withBasePath } from '@/lib/base-path'
 
 export function SiteHeader() {
   const pathname = usePathname()
@@ -47,7 +48,7 @@ export function SiteHeader() {
       </a>
       <div className="seal-bar">
         <SealLink href="/" className="seal-wordmark">
-          <img src="/images/seal-wax.png" alt="" className="seal-wordmark-dot" />
+          <img src={withBasePath('/images/seal-wax.png')} alt="" className="seal-wordmark-dot" />
           {site.name}
         </SealLink>
         <nav aria-label="Sections">

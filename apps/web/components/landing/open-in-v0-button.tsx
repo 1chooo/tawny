@@ -1,6 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
+import { withBasePath } from '@/lib/base-path'
 
 type OpenInV0ButtonProps = {
   designId: string
@@ -18,7 +19,7 @@ const getServerOrigin = () => null
 export function OpenInV0Button({ designId }: OpenInV0ButtonProps) {
   const origin = useSyncExternalStore(subscribe, getOrigin, getServerOrigin)
   const href = origin
-    ? `https://v0.app/chat/api/open?url=${encodeURIComponent(`${origin}/r/${designId}.json`)}`
+    ? `https://v0.app/chat/api/open?url=${encodeURIComponent(`${origin}${withBasePath(`/r/${designId}.json`)}`)}`
     : undefined
 
   return (

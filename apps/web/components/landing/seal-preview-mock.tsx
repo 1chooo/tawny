@@ -1,5 +1,6 @@
 import { NoiseTexture } from '@/components/seal/noise-texture'
 import { ScaledDesignCanvas } from '@/components/landing/scaled-design-canvas'
+import { withBasePath } from '@/lib/base-path'
 
 /**
  * Desktop crop of the Seal home: a centered portrait poster with a vertical
@@ -20,7 +21,7 @@ export function SealPreviewMock({ className }: { className?: string }) {
             className="flex items-center gap-2.5 text-lg tracking-[0.08em]"
             style={{ fontFamily: 'var(--font-seal-display), serif' }}
           >
-            <img src="/images/seal-wax.png" alt="" className="size-6 object-contain" />
+            <img src={withBasePath('/images/seal-wax.png')} alt="" className="size-6 object-contain" />
             Seal
           </span>
           <span className="flex gap-8 text-[11px] tracking-[0.22em] text-[#6f695f] uppercase">
@@ -46,7 +47,7 @@ export function SealPreviewMock({ className }: { className?: string }) {
               >
                 讓紙面留白
               </p>
-              <img src="/images/seal-wax.png" alt="" className="w-36 object-contain" />
+              <img src={withBasePath('/images/seal-wax.png')} alt="" className="w-36 object-contain" />
             </div>
             <p className="mt-6 max-w-sm text-[15px] leading-7">
               Seal is a one-person studio for books, marks, and posters. The sheet stays mostly empty.
