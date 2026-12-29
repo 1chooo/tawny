@@ -1,5 +1,6 @@
 import type { MDXComponents } from 'mdx/types'
 import type { ComponentPropsWithoutRef } from 'react'
+import { withBasePath } from '@/lib/base-path'
 import { Link } from '@/lib/art/navigation'
 import { Callout } from '@/components/art/mdx/callout'
 import { CodeBlock } from '@/components/art/mdx/code-block'
@@ -40,6 +41,7 @@ function MdxImg(props: ComponentPropsWithoutRef<'img'>) {
     // eslint-disable-next-line @next/next/no-img-element
     <img
       {...props}
+      src={typeof props.src === 'string' ? withBasePath(props.src) : props.src}
       alt={props.alt ?? ''}
       className="border-art-border my-8 h-auto max-w-full rounded-sm border"
     />

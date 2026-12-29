@@ -1,9 +1,15 @@
-'use client'
-
-import { useParams } from 'next/navigation'
 import { TaskDetail } from '@/components/desk/views/task-detail'
+import { deskTaskStaticParams } from '@/lib/desk/static-params'
 
-export default function TaskPage() {
-  const params = useParams<{ id: string }>()
-  return <TaskDetail key={params.id} id={params.id} />
+export function generateStaticParams() {
+  return deskTaskStaticParams()
+}
+
+export default async function TaskPage({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
+  const { id } = await params
+  return <TaskDetail key={id} id={id} />
 }

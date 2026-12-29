@@ -1,9 +1,15 @@
-'use client'
-
-import { useParams } from 'next/navigation'
 import { MemberDetail } from '@/components/desk/views/member-detail'
+import { deskMemberStaticParams } from '@/lib/desk/static-params'
 
-export default function MemberPage() {
-  const params = useParams<{ id: string }>()
-  return <MemberDetail key={params.id} id={params.id} />
+export function generateStaticParams() {
+  return deskMemberStaticParams()
+}
+
+export default async function MemberPage({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
+  const { id } = await params
+  return <MemberDetail key={id} id={id} />
 }

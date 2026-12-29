@@ -6,6 +6,9 @@ import { ArrowRight } from 'lucide-react'
 import { BlurFade } from '@tawny/ui/components/blur-fade'
 import { ShimmerButton } from '@tawny/ui/components/shimmer-button'
 import { WordRotate } from '@tawny/ui/components/word-rotate'
+import { withBasePath } from '@/lib/base-path'
+
+const paperTexture = `url('${withBasePath('/images/paper-texture.png')}')`
 
 export function Hero() {
   return (
@@ -14,20 +17,20 @@ export function Hero() {
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-cover bg-center lg:hidden"
-        style={{ backgroundImage: "url('/images/paper-texture.png')" }}
+        style={{ backgroundImage: paperTexture }}
       />
 
       {/* Aged-paper mat framing the card on larger screens, like a matted print */}
       <div
         className="relative w-full lg:mx-auto lg:max-w-6xl lg:rounded-[28px] lg:bg-cover lg:bg-center lg:p-5 lg:shadow-[0_40px_100px_-30px_rgba(0,0,0,0.25)] dark:lg:shadow-[0_40px_100px_-30px_rgba(0,0,0,0.7)]"
-        style={{ backgroundImage: "url('/images/paper-texture.png')" }}
+        style={{ backgroundImage: paperTexture }}
       >
         <div className="relative flex min-h-svh w-full flex-col overflow-hidden bg-background/45 lg:h-160 lg:min-h-0 lg:rounded-[20px] lg:bg-background dark:bg-background/55 dark:lg:bg-background">
           {/* Paper grain on the card — light mobile only, so texture stays visible through the wash */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-60 mix-blend-multiply dark:hidden lg:hidden"
-            style={{ backgroundImage: "url('/images/paper-texture.png')" }}
+            style={{ backgroundImage: paperTexture }}
           />
 
           {/* Layered background glow, warmed with tawny */}

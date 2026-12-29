@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Camera, Check, Loader2, X } from 'lucide-react'
 import { cn } from '@tawny/ui/lib/utils'
+import { withBasePath } from '@/lib/base-path'
 
 type GenerateScreenshotButtonProps = {
   kind: 'design' | 'component'
@@ -40,7 +41,7 @@ export function GenerateScreenshotButton({
   async function handleGenerate() {
     setStatus({ state: 'loading' })
     try {
-      const res = await fetch('/api/dev/screenshot', {
+      const res = await fetch(withBasePath('/api/dev/screenshot'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ kind, id, path, selector, viewport, zoom }),

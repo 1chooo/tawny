@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { ComponentProps } from 'react'
+import { stripBasePath, withBasePath } from '@/lib/base-path'
 
 export function QueryLink({
   query,
@@ -19,8 +20,9 @@ export function QueryLink({
       prefetch={false}
       onNavigate={(event) => {
         event.preventDefault()
-        if (href !== window.location.pathname + window.location.search) {
-          window.history.pushState(null, '', href)
+        const current = `${stripBasePath(window.location.pathname)}${window.location.search}`
+        if (href !== current) {
+          window.history.pushState(null, '', withBasePath(href))
         }
       }}
     />

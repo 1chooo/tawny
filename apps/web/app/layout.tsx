@@ -1,4 +1,3 @@
-import { Analytics } from '@vercel/analytics/next'
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import { SiteChrome } from '@/components/site-chrome'
@@ -37,7 +36,6 @@ export default function RootLayout({
       <body className="antialiased font-sans min-h-screen flex flex-col">
         <ThemeProvider>
           <SiteChrome>{children}</SiteChrome>
-          {process.env.NODE_ENV === 'production' && <Analytics />}
         </ThemeProvider>
       </body>
     </html>

@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "next build && node scripts/pages-index.mjs",
+    "start": "python3 -m http.server 3000 --directory out",
     "lint": "eslint ."
   },
   "dependencies": {
@@ -15,7 +15,6 @@
     "@next/mdx": "^16.2.10",
     "@radix-ui/react-dialog": "^1.1.19",
     "@tawny/ui": "workspace:*",
-    "@vercel/analytics": "1.6.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

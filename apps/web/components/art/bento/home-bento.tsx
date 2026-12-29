@@ -2,8 +2,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/lib/art/navigation";
 import { getAllPosts, getAllTags } from "@/lib/art/posts";
 import { getFeaturedProjects } from "@/lib/art/projects";
-import { getWeather } from "@/lib/art/weather";
 import { BentoLabel } from "@/components/art/bento/bento-label";
+import { WeatherTile } from "@/components/art/bento/weather-tile";
 import {
   bentoCellGroup,
   bentoCellHover,
@@ -22,7 +22,6 @@ export async function HomeBento() {
   const posts = await getAllPosts(locale);
   const projects = await getFeaturedProjects(locale);
   const tagNames = (await getAllTags()).map((s) => s.tag);
-  const weather = await getWeather();
   const latest = posts[0];
   const upcomingSlides =
     posts.length > 0
@@ -137,19 +136,7 @@ export async function HomeBento() {
           <BentoQuickLinks />
 
           {/* Weather */}
-          <div
-            className={`col-span-2 flex flex-1 flex-col items-center justify-center bg-art-bento-bg p-3 text-center ${bentoCellHover}`}
-          >
-            <BentoLabel>{t("weatherLabel")}</BentoLabel>
-            <p className="font-(family-name:--font-serif-display) text-base font-bold md:text-lg">
-              {weather
-                ? t("weatherLine", {
-                    temp: weather.temperature,
-                    condition: t(`weatherConditions.${weather.condition}`),
-                  })
-                : t("weatherUnavailable")}
-            </p>
-          </div>
+          <WeatherTile />
         </div>
 
         {/* ── Row 3 ── */}

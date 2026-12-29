@@ -18,11 +18,11 @@ Managed as a [pnpm workspace](https://pnpm.io/workspaces) (see `pnpm-workspace.y
 
 ## Built with v0
 
-This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo. Every merge to `main` will automatically deploy.
+This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo.
 
 [Continue working on v0 →](https://v0.app/chat/projects/prj_g3E4XebCYBN8xMza9cOb6tkrGXPF)
 
-**Note:** since the Next.js app now lives in `apps/web` instead of the repo root, the v0 / Vercel project's **Root Directory** setting needs to be updated to `apps/web` in the dashboard for deploys to keep working.
+The site is a static export. Every merge to `main` builds with GitHub Actions and deploys to [https://1chooo.github.io/tawny/](https://1chooo.github.io/tawny/). In the repository settings, set **Pages** source to **GitHub Actions**.
 
 ## Getting Started
 
@@ -34,6 +34,14 @@ pnpm dev
 ```
 
 This proxies to `apps/web`'s `next dev`. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+To preview the GitHub Pages export locally:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/tawny pnpm --filter web build
+```
+
+Then serve `apps/web/out` under the `/tawny` prefix.
 
 You can start editing the page by modifying `apps/web/app/page.tsx`. The page auto-updates as you edit the file.
 

@@ -1,4 +1,5 @@
 import type { SealMotif } from '@/lib/seal/content'
+import { withBasePath } from '@/lib/base-path'
 
 type MotifProps = {
   name: SealMotif
@@ -16,7 +17,7 @@ export function Motif({ name, className, filled = 1 }: MotifProps) {
   return (
     <span className={classes} aria-hidden="true">
       {name === 'disc' ? (
-        <img src="/images/seal-wax.png" alt="" className="seal-wax" />
+        <img src={withBasePath('/images/seal-wax.png')} alt="" className="seal-wax" />
       ) : null}
       {name === 'ring' ? (
         <svg viewBox="0 0 100 100">

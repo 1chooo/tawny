@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { BlurFade } from '@tawny/ui/components/blur-fade'
 import { NoiseTexture } from '@tawny/ui/components/noise-texture'
 import { Logo } from '@/components/logo'
+import { withBasePath } from '@/lib/base-path'
 
 export const metadata: Metadata = {
   title: 'Logos & Marks — Tawny',
@@ -102,7 +103,7 @@ export default function LogosMarksPage() {
               <BlurFade key={mark.key} delay={0.1 + i * 0.07} inView>
                 <figure className="flex flex-col items-center gap-6 rounded-xl border border-white/8 bg-white/3 p-8">
                   {/* eslint-disable-next-line @next/next/no-img-element -- brand asset preview, not content imagery */}
-                  <img src={mark.src} alt={mark.alt} className="size-24 md:size-28" />
+                  <img src={withBasePath(mark.src)} alt={mark.alt} className="size-24 md:size-28" />
                   <figcaption className="text-xs uppercase tracking-widest text-muted-foreground">
                     {mark.label}
                   </figcaption>
@@ -128,7 +129,7 @@ export default function LogosMarksPage() {
             <BlurFade delay={0.14} inView>
               {/* eslint-disable-next-line @next/next/no-img-element -- brand asset preview, not content imagery */}
               <img
-                src="/tawny-crescent-wordmark-light.svg"
+                src={withBasePath('/tawny-crescent-wordmark-light.svg')}
                 alt="Tawny wordmark on a cream field"
                 className="w-full rounded-xl border border-white/8"
               />
@@ -136,7 +137,7 @@ export default function LogosMarksPage() {
             <BlurFade delay={0.2} inView>
               {/* eslint-disable-next-line @next/next/no-img-element -- brand asset preview, not content imagery */}
               <img
-                src="/tawny-crescent-wordmark-dark.svg"
+                src={withBasePath('/tawny-crescent-wordmark-dark.svg')}
                 alt="Tawny wordmark on an ink field"
                 className="w-full rounded-xl border border-white/8"
               />
