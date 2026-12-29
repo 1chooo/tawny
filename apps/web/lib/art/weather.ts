@@ -26,8 +26,6 @@ export type WeatherSnapshot = {
 
 const BERKELEY: Coordinates = { lat: 37.8715, lon: -122.273 };
 
-const REVALIDATE_SECONDS = 30 * 60;
-
 function weatherCodeToCondition(code: number): WeatherCondition {
   if (code === 0) return "clear";
   if (code === 1) return "mainlyClear";
@@ -42,19 +40,20 @@ function weatherCodeToCondition(code: number): WeatherCondition {
 }
 
 async function resolveCoordinates(): Promise<Coordinates> {
-  const lat = process.env.WEATHER_LAT;
-  const lon = process.env.WEATHER_LON;
+  const lat = process.env.NEXT_PUBLIC_WEATHER_LAT ?? process.env.WEATHER_LAT;
+  const lon = process.env.NEXT_PUBLIC_WEATHER_LON ?? process.env.WEATHER_LON;
   if (lat && lon) {
     return { lat: Number.parseFloat(lat), lon: Number.parseFloat(lon) };
   }
 
-  const city = process.env.WEATHER_CITY ?? "Berkeley";
+  const city =
+    process.env.NEXT_PUBLIC_WEATHER_CITY ?? process.env.WEATHER_CITY ?? "Berkeley";
   const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
   url.searchParams.set("name", city);
   url.searchParams.set("count", "1");
   url.searchParams.set("language", "en");
 
-  const res = await fetch(url, { next: { revalidate: REVALIDATE_SECONDS } });
+  const res = await fetch(url);
   if (!res.ok) return BERKELEY;
 
   const data = (await res.json()) as {
@@ -75,7 +74,7 @@ export async function getWeather(): Promise<WeatherSnapshot | null> {
     url.searchParams.set("current", "temperature_2m,weather_code");
     url.searchParams.set("temperature_unit", "celsius");
 
-    const res = await fetch(url, { next: { revalidate: REVALIDATE_SECONDS } });
+    const res = await fetch(url);
     if (!res.ok) return null;
 
     const data = (await res.json()) as OpenMeteoCurrent;
