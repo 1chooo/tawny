@@ -9,25 +9,32 @@ const withMDX = createMDX({
   },
 })
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
+const isDev = process.env.NODE_ENV === 'development'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
+  ...(isDev ? {} : { output: 'export' }),
+  ...(basePath ? { basePath } : {}),
+  pageExtensions: [
+    'js',
+    'jsx',
+    'md',
+    'mdx',
+    'ts',
+    'tsx',
+    ...(isDev ? ['dev.ts', 'dev.tsx'] : []),
+  ],
   typescript: {
     ignoreBuildErrors: true,
   },
-  images: {
-    unoptimized: true,
-  },
-  transpilePackages: ['@tawny/ui', 'embed-card'],
-  async redirects() {
-    return [
-      {
-        source: '/npm',
-        destination: 'https://www.npmjs.com/package/create-tawny',
-        permanent: false,
+  images: isDev
+    ? { unoptimized: true }
+    : {
+        loader: 'custom',
+        loaderFile: './image-loader.ts',
       },
-    ]
-  },
+  transpilePackages: ['@tawny/ui', 'embed-card'],
 }
 
 export default withNextIntl(withMDX(nextConfig))
